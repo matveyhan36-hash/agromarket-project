@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Продажа сельскогохозяйства</title>
+    <!-- Подключение внешнего CSS файла -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ШАПКА САЙТА -->
+    <header>
+        <div class="logo" onclick="showPage('catalog')">АгроМаркет</div>
+        <div class="nav-links">
+            <span onclick="showPage('catalog')">Каталог</span>
+            <span>О компании</span>
+            <span>Контакты</span>
+            <span onclick="showPage('checkout')">Корзина (1)</span>
+        </div>
+        <div class="user-info" id="userBlock">
+            <button class="btn" onclick="toggleRole()">Вход / Регистрация</button>
+        </div>
+    </header>
+
+    <!-- СТРАНИЦА 1: КАТАЛОГ -->
+    <div id="page-catalog">
+        <div class="hero">
+            <h1>Прямые поставки зерна и подсолнечника</h1>
+            <p>Собственный элеватор. Продажа от 1 тонны.</p>
+        </div>
+
+        <div class="filters">
+            <label>Фильтры:</label>
+            <select><option>Культура (Все, Пшеница, Ячмень, Рожь)</option></select>
+            <select><option>Класс (1, 2, 3...)</option></select>
+            <button class="btn btn-blue">Найти</button>
+        </div>
+
+        <div class="catalog">
+            <!-- Карточка 1 -->
+            <div class="card">
+                <div class="card-img">[Фото пшеницы]</div>
+                <h3>Пшеница 3 класс</h3>
+                <p>Влажность: 14%</p>
+                <p>Наличие: 500 т.</p>
+                <div class="card-footer">
+                    <span class="price">15 000 руб/т</span>
+                    <button onclick="showPage('checkout')">Войти для покупки</button>
+                </div>
+            </div>
+            <!-- Карточка 2 -->
+            <div class="card">
+                <div class="card-img">[Фото ячменя]</div>
+                <h3>Ячмень фуражный</h3>
+                <p>Влажность: 15%</p>
+                <p>Наличие: 1200 т.</p>
+                <div class="card-footer">
+                    <span class="price">12 000 руб/т</span>
+                    <button onclick="showPage('checkout')">Войти для покупки</button>
+                </div>
+            </div>
+            <!-- Карточка 3 -->
+            <div class="card">
+                <div class="card-img">[Фото подсолнечника]</div>
+                <h3>Подсолнечник</h3>
+                <p>Влажность: 8%</p>
+                <p>Наличие: 300 т.</p>
+                <div class="card-footer">
+                    <span class="price">32 000 руб/т</span>
+                    <button onclick="showPage('checkout')">Войти для покупки</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- СТРАНИЦА 2: ОФОРМЛЕНИЕ ЗАКАЗА -->
+    <div id="page-checkout" class="hidden">
+        <div class="breadcrumbs">
+            <span onclick="showPage('catalog')">Главная</span> / <span onclick="showPage('catalog')">Каталог</span> / Оформление заказа
+        </div>
+        
+        <div class="checkout-container">
+            <div class="checkout-form">
+                <h2>Оформление заказа</h2>
+                <div class="form-group">
+                    <label>Контактное лицо:</label>
+                    <input type="text" value="Иванов Иван" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Телефон:</label>
+                    <input type="text" value="+7 (999) 123-45-67" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Способ доставки:</label>
+                    <input type="text">
+                </div>
+                <div class="form-group">
+                    <label>Адрес доставки:</label>
+                    <input type="text">
+                </div>
+                <div class="form-group">
+                    <label>Комментарий:</label>
+                    <textarea></textarea>
+                </div>
+            </div>
+
+            <div class="checkout-summary">
+                <h3>Ваш заказ:</h3>
+                <div class="summary-item">Пшеница 3 кл. - 20 т.</div>
+                <div class="summary-total">Итого: 300 000 руб.</div>
+                <button class="btn" onclick="alert('Заказ успешно оформлен!')">Подтвердить заказ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- СТРАНИЦА 3: ПАНЕЛЬ МЕНЕДЖЕРА -->
+    <div id="page-admin" class="hidden">
+        <div class="admin-layout">
+            <div class="sidebar">
+                <div class="sidebar-logo">АгроМаркет<br><span style="font-weight:normal; font-size:12px;">Панель менеджера</span></div>
+                <ul class="sidebar-menu">
+                    <li>Заказы</li>
+                    <li class="active">Остатки элеватора</li>
+                    <li>Прайс-лист</li>
+                </ul>
+            </div>
+            <div class="admin-content">
+                <div class="admin-header">
+                    <h2>Учет остатков на элеваторе</h2>
+                    <button class="btn btn-blue">Добавить партию</button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Культура / Класс</th>
+                            <th>Объем (т)</th>
+                            <th>Влажность</th>
+                            <th>Дата поступления</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Пшеница (3 класс)</td>
+                            <td>500</td>
+                            <td>14%</td>
+                            <td>01.08.2024</td>
+                            <td><span class="action-blue">Ред.</span> &nbsp; <span class="action-red">Удалить</span></td>
+                        </tr>
+                        <tr>
+                            <td>Ячмень (фураж)</td>
+                            <td>1200</td>
+                            <td>15%</td>
+                            <td>05.08.2024</td>
+                            <td><span class="action-blue">Ред.</span> &nbsp; <span class="action-red">Удалить</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Подключение внешнего JS файла -->
+    <script>
+        // Функция для переключения между экранами (Страницами)
+        function showPage(pageId) {
+    // Скрываем все страницы
+        document.getElementById('page-catalog').classList.add('hidden');
+        document.getElementById('page-checkout').classList.add('hidden');
+        document.getElementById('page-admin').classList.add('hidden');
+
+    // Показываем нужную
+        document.getElementById('page-' + pageId).classList.remove('hidden');
+    }
+
+// Демонстрация переключения ролей (Покупатель / Менеджер)
+        let isManager = false;
+
+    function toggleRole() {
+        isManager = !isManager;
+        const userBlock = document.getElementById('userBlock');
+    
+        if (isManager) {
+        // Включаем режим менеджера
+            userBlock.innerHTML = 'Личный кабинет: <b onclick="showPage(\'admin\')">Менеджер</b>';
+            showPage('admin'); // Сразу перекидываем в админку
+        }else {
+        // Возвращаем режим гостя/покупателя
+        userBlock.innerHTML = '<button class="btn" onclick="toggleRole()">Вход / Регистрация</button>';
+        showPage('catalog'); // Возвращаем в каталог
+        }
+    }   
+    </script>
+</body>
+</html>
